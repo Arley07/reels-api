@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ReelVideo{% endblock %}
+
+{% block body %}
+    <h1>ReelVideo</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ reel_video.id }}</td>
+            </tr>
+            <tr>
+                <th>Title</th>
+                <td>{{ reel_video.title }}</td>
+            </tr>
+            <tr>
+                <th>Src</th>
+                <td>{{ reel_video.src }}</td>
+            </tr>
+            <tr>
+                <th>Anabled</th>
+                <td>{{ reel_video.anabled ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Position</th>
+                <td>{{ reel_video.position }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ reel_video.createdAt ? reel_video.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_reel_video_index') }}">back to list</a>
+
+    <a href="{{ path('app_reel_video_edit', {'id': reel_video.id}) }}">edit</a>
+
+    {{ include('reel_video/_delete_form.html.twig') }}
+{% endblock %}

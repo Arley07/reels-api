@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ReelVideo index{% endblock %}
+
+{% block body %}
+    <h1>ReelVideo index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Src</th>
+                <th>Anabled</th>
+                <th>Position</th>
+                <th>CreatedAt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for reel_video in reel_videos %}
+            <tr>
+                <td>{{ reel_video.id }}</td>
+                <td>{{ reel_video.title }}</td>
+                <td>{{ reel_video.src }}</td>
+                <td>{{ reel_video.anabled ? 'Yes' : 'No' }}</td>
+                <td>{{ reel_video.position }}</td>
+                <td>{{ reel_video.createdAt ? reel_video.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_reel_video_show', {'id': reel_video.id}) }}">show</a>
+                    <a href="{{ path('app_reel_video_edit', {'id': reel_video.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_reel_video_new') }}">Create new</a>
+{% endblock %}
